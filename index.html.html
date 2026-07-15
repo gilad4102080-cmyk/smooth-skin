@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>מחכה לך! | קליניקה מקצועית לטיפולי שעווה בעפולה</title>
+    <!-- פונט גוגל פופולרי לעברית -->
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #6c5ce7;
+            --primary-dark: #4a235a;
+            --accent: #d2b4de;
+            --bg-light: #f9f6fc;
+            --white: #ffffff;
+            --text-dark: #2d3436;
+            --success: #25d366;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Assistant', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background: var(--white);
+            padding: 15px 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--primary-dark);
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .btn-call {
+            background: var(--primary);
+            color: var(--white);
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-call:hover {
+            background: var(--primary-dark);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #f5eef8 0%, #e8daf0 100%);
+            padding: 80px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(210,180,222,0.2) 0%, transparent 60%);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .badge {
+            background: var(--primary-dark);
+            color: var(--white);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        h1 {
+            font-size: 42px;
+            font-weight: 800;
+            color: var(--primary-dark);
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: #555;
+            margin-bottom: 30px;
+        }
+
+        /* CTA Buttons */
+        .cta-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+
+        .btn-main {
+            background: var(--success);
+            color: var(--white);
+            padding: 15px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 700;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+            transition: transform 0.2s, background 0.3s;
+        }
+
+        .btn-main:hover {
+            transform: translateY(-3px);
+            background: #20ba5a;
+        }
+
+        /* Promo Banner */
+        .promo-banner {
+            background: var(--primary-dark);
+            color: var(--white);
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .promo-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .promo-discount {
+            font-size: 64px;
+            font-weight: 800;
+            color: var(--accent);
+            line-height: 1;
+            margin-bottom: 10px;
+        }
+
+        .promo-text {
+            font-size: 22px;
+            font-weight: 600;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 80px 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            color: var(--primary-dark);
+            margin-bottom: 15px;
+            font-weight: 800;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 50px;
+            font-size: 18px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: var(--white);
+            padding: 40px 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.03);
+            border-bottom: 4px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-bottom-color: var(--primary);
+            box-shadow: 0 10px 30px rgba(108, 92, 231, 0.1);
+        }
+
+        .feature-icon {
+            font-size: 40px;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        .feature-card h3 {
+            font-size: 20px;
+            color: var(--primary-dark);
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        /* Pricing Section */
+        .pricing-section {
+            background: var(--white);
+            padding: 80px 20px;
+        }
+
+        .pricing-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .pricing-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .pricing-table th, .pricing-table td {
+            padding: 15px 20px;
+            text-align: right;
+        }
+
+        .pricing-table th {
+            background-color: var(--primary-dark);
+            color: var(--white);
+            font-weight: 700;
+        }
+
+        .pricing-table tr {
+            border-bottom: 1px solid #eee;
+        }
+
+        .pricing-table tr:last-child {
+            border-bottom: none;
+        }
+
+        .pricing-table tr:nth-child(even) {
+            background-color: #fcf8ff;
+        }
+
+        .old-price {
+            text-decoration: line-through;
+            color: #999;
+            font-size: 14px;
+            margin-left: 8px;
+        }
+
+        .new-price {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        /* Lead Form & Contact Section */
+        .contact-section {
+            padding: 80px 20px;
+            background: var(--bg-light);
+        }
+
+        .contact-container {
+            max-width: 900px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .contact-info-panel {
+            text-align: right;
+        }
+
+        .info-box {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+            margin-bottom: 20px;
+        }
+
+        .info-item {
+            margin: 15px 0;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-item strong {
+            color: var(--primary-dark);
+        }
+
+        /* Map Placeholder Style */
+        .map-container {
+            width: 100%;
+            height: 200px;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid #e1d8eb;
+            margin-top: 15px;
+        }
+
+        /* Form Style */
+        .lead-form {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(108, 92, 231, 0.05);
+        }
+
+        .lead-form h3 {
+            font-size: 22px;
+            color: var(--primary-dark);
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: right;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1.5px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .btn-submit {
+            width: 100%;
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            padding: 14px;
+            font-size: 18px;
+            font-weight: 700;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn-submit:hover {
+            background: var(--primary-dark);
+        }
+
+        /* Testimonial Section */
+        .testimonials {
+            background: linear-gradient(135deg, #fbf7fc 0%, #f3ebf7 100%);
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .testimonial-card {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--white);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.02);
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: '”';
+            font-size: 100px;
+            color: var(--accent);
+            position: absolute;
+            top: -20px;
+            right: 20px;
+            line-height: 1;
+            opacity: 0.5;
+        }
+
+        .testimonial-text {
+            font-size: 18px;
+            font-style: italic;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .testimonial-author {
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary-dark);
+            color: rgba(255,255,255,0.7);
+            text-align: center;
+            padding: 30px 20px;
+            font-size: 14px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 32px;
+            }
+            .hero p {
+                font-size: 18px;
+            }
+            .promo-discount {
+                font-size: 50px;
+            }
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo">מחכה <span>לך!</span></div>
+            <a href="tel:055-2765464" class="btn-call">📞 התקשרי עכשיו</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <span class="badge">קליניקה לאסתטיקה ושעווה בעפולה</span>
+            <h1>מגיע לעור שלך את הכי טוב שיש!</h1>
+            <p>קחי לעצמך רגע של טיפוח ותיהני מעור חלק, נעים ורך בטיפולי השעווה המקצועיים שלנו.</p>
+            <div class="cta-container">
+                <a href="https://wa.me/972552765464?text=היי%2C%20אשמח%20לקבל%20פרטים%20נוספים%20ולקבוע%20תור%20לטיפול%20שעווה" target="_blank" class="btn-main">💬 קבעי תור מהיר בוואטסאפ</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Promo Banner -->
+    <section class="promo-banner">
+        <div class="promo-container">
+            <div class="promo-discount">20% הנחה</div>
+            <div class="promo-text">על כל טיפולי השעווה בקליניקה למצטרפות חדשות!</div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <h2 class="section-title">למה לבחור בטיפולים שלנו?</h2>
+        <p class="section-subtitle">אנחנו מציעים חוויה המשלבת אסתטיקה מקסימלית, שמירה על בריאות העור ופינוק אישי</p>
+        <div class="features-grid">
+            <div class="feature-card">
+                <span class="feature-icon">✨</span>
+                <h3>תוצאה חלקה במיוחד</h3>
+                <p>הסרת שיער יסודית מהשורש למגע משי רך שמחזיק מעמד לאורך זמן.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">🧴</span>
+                <h3>חומרים איכותיים בלבד</h3>
+                <p>שימוש בשעוות היפואלרגניות עדינות השומרות על העור ומפחיתות אדמומיות.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">🌸</span>
+                <h3>יחס אישי ומקצועי</h3>
+                <p>טיפול בקליניקה נעימה, נקייה ומזמינה המותאם בדיוק לרגישות העור שלך.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing-section">
+        <div class="pricing-container">
+            <h2 class="section-title">מחירון טיפולים מיוחד</h2>
+            <p class="section-subtitle">המחירים המוצגים כוללים כבר את הטבת ה-20% לקראת הטיפול הראשון שלך!</p>
+            
+            <table class="pricing-table">
+                <thead>
+                    <tr>
+                        <th>אזור בגוף</th>
+                        <th>מחיר רגיל</th>
+                        <th>מחיר מבצע (20%-)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>רגליים שלמות</strong></td>
+                        <td><span class="old-price">₪120</span></td>
+                        <td><span class="new-price">₪96</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>ידיים שלמות</strong></td>
+                        <td><span class="old-price">₪80</span></td>
+                        <td><span class="new-price">₪64</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>בית שחי</strong></td>
+                        <td><span class="old-price">₪50</span></td>
+                        <td><span class="new-price">₪40</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>עיצוב גבות + שפם</strong></td>
+                        <td><span class="old-price">₪70</span></td>
+                        <td><span class="new-price">₪56</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <h2 class="section-title">לקוחות מספרות</h2>
+        <div class="testimonial-card">
+            <p class="testimonial-text">"הגעתי לקליניקה של מחכה לך! בפעם הראשונה ומאז אני לא מחליפה אותה! הטיפול עדין, המקום נקי ברמות והשעווה פשוט מעולה ולא עשתה לי שום אדמומיות. ממליצה בחום לכל מי שמחפשת מקצועיות אמיתית בעפולה."</p>
+            <p class="testimonial-author">- דניאל מ., עפולה</p>
+        </div>
+    </section>
+
+    <!-- Contact & Lead Form Section -->
+    <section class="contact-section" id="contact">
+        <div class="contact-container">
+            
+            <!-- מידע ומפה -->
+            <div class="contact-info-panel">
+                <h2 class="section-title" style="text-align: right; margin-bottom: 20px;">איפה אנחנו נמצאים?</h2>
+                <p style="margin-bottom: 25px;">נשמח לארח אותך בקליניקה שלנו לחוויית טיפוח מרגיעה ומקצועית.</p>
+                
+                <div class="info-box">
+                    <div class="info-item">📍 <span><strong>כתובתנו:</strong> יצחק שמיר 64, עפולה</span></div>
+                    <div class="info-item">📞 <span><strong>טלפון ליצירת קשר:</strong> <a href="tel:055-2765464" style="color: var(--primary); font-weight: bold; text-decoration: none;">055-2765464</a></span></div>
+                </div>
+
+                <!-- מפת גוגל משולבת iframe (מצביעה על אזור רחוב יצחק שמיר, עפולה) -->
+                <div class="map-container">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3361.32560372076!2d35.2917719!3d32.6105432!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x151c143920958611%3A0xe541c9b6851b32d!2zSXR6aGFrIFNoYW1pciBTdCA2NCwgQWZ1bGE!5e0!3m2!1sen!2sil!4v1700000000000!5m2!1sen!2sil" 
+                        width="100%" 
+                        height="100%" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+
+            <!-- טופס לידים -->
+            <div class="lead-form">
+                <h3>נחזור אלייך בהקדם!</h3>
+                <p style="margin-bottom: 20px; color: #666; font-size: 15px;">השאירי פרטים ונציגה שלנו תיצור איתך קשר לתיאום התור המושלם עבורך.</p>
+                
+                <form action="#" method="POST" onsubmit="alert('תודה על פנייתך! נציגת מחכה לך! תיצור איתך קשר בהקדם.'); return false;">
+                    <div class="form-group">
+                        <label for="name">שם מלא</label>
+                        <input type="text" id="name" name="name" placeholder="הקלידי את שמך" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">מספר טלפון</label>
+                        <input type="tel" id="phone" name="phone" placeholder="למשל: 050-1234567" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="area">אזור מבוקש לטיפול (אופציונלי)</label>
+                        <input type="text" id="area" name="area" placeholder="למשל: רגליים, ידיים, פנים...">
+                    </div>
+                    <button type="submit" class="btn-submit">שילחי פרטים לתיאום תור</button>
+                </form>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 מחכה לך! - קליניקה לטיפולי שעווה ואסתטיקה. כל הזכויות שמורות.</p>
+    </footer>
+
+</body>
+</html>
